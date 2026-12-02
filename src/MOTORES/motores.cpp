@@ -3,6 +3,10 @@
 
 #include "motores.hpp"
 
+const float FATOR_ESQ = 0.88; 
+const float FATOR_DIR = 1.0;
+
+
 void iniciarMotores() 
 {
   pinMode(IN1, OUTPUT);
@@ -27,30 +31,53 @@ void pararMotores()
   digitalWrite(IN4, LOW);
 }
 
-void controleMotores(int velA, int velB)
-{
-  velA = constrain(velA, -VELOCIDADE_MAX, VELOCIDADE_MAX);
-  velB = constrain(velB, -VELOCIDADE_MAX, VELOCIDADE_MAX);
 
-  // Motor A
-  if (velA >= 0) {
+// void controleMotores(int velEsq, int velDir)
+// {
+//   velEsq = velEsq * FATOR_ESQ;
+//   velDir = velDir * FATOR_DIR;
+
+//   velEsq = constrain(velEsq, -VELOCIDADE_MAX, VELOCIDADE_MAX);
+//   velDir = constrain(velDir, -VELOCIDADE_MAX, VELOCIDADE_MAX);
+
+//     //motor esquerdo
+//   digitalWrite(IN1, HIGH);
+//   digitalWrite(IN2, LOW);
+//   analogWrite(ENA, velEsq);
+
+//   //motor direito 
+//   digitalWrite(IN3, HIGH);
+//   digitalWrite(IN4, LOW);
+//   analogWrite(ENB, velDir);
+// }
+
+void controleMotores(int velEsq, int velDir)
+{
+  velEsq = velEsq * FATOR_ESQ;
+  velDir = velDir * FATOR_DIR;
+
+  velEsq = constrain(velEsq, -VELOCIDADE_MAX, VELOCIDADE_MAX);
+  velDir = constrain(velDir, -VELOCIDADE_MAX, VELOCIDADE_MAX);
+
+  // Motor A (Esquerdo)
+  if (velEsq >= 0) {
     digitalWrite(IN1, HIGH);
     digitalWrite(IN2, LOW);
-    analogWrite(ENA, velA);
+    analogWrite(ENA, velEsq);
   } else {
     digitalWrite(IN1, LOW);
     digitalWrite(IN2, HIGH);
-    analogWrite(ENA, abs(velA));
+    analogWrite(ENA, abs(velEsq));
   }
 
-  // Motor B
-  if (velB >= 0) {
+  // Motor B (Direito)
+  if (velDir >= 0) {
     digitalWrite(IN3, HIGH);
     digitalWrite(IN4, LOW);
-    analogWrite(ENB, velB);
+    analogWrite(ENB, velDir);
   } else {
     digitalWrite(IN3, LOW);
     digitalWrite(IN4, HIGH);
-    analogWrite(ENB, abs(velB));
+    analogWrite(ENB, abs(velDir));
   }
 }
