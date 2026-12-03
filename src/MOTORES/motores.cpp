@@ -3,7 +3,7 @@
 
 #include "motores.hpp"
 
-const float FATOR_ESQ = 0.88; 
+const float FATOR_ESQ = 1.0; 
 const float FATOR_DIR = 1.0;
 
 

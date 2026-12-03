@@ -5,14 +5,14 @@
 #define VELOCIDADE_BASE (100) //120
 
 //Motor A
-#define IN1 (19)
-#define IN2 (21)
-#define ENA (26)
+#define IN1 (5)
+#define IN2 (18)
+#define ENA (27)
 
 //MotorB
-#define IN3 (5)
-#define IN4 (18)
-#define ENB (27)
+#define IN3 (19)
+#define IN4 (21)
+#define ENB (26)
 
 //Sensores
 
